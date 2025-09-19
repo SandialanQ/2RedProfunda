@@ -151,6 +151,7 @@ model_c5 = build_model_with_regularization(regularizers.l1_l2(l1=0.001, l2=0.001
 history_c5 = model_c5.fit(x_train, y_train, epochs=20, batch_size=32, validation_data=(x_test, y_test), verbose=2)
 
 # Función para graficar accuracy y pérdida
+
 def plot_history(history, title):
     plt.figure(figsize=(10,4))
     plt.subplot(1,2,1)
