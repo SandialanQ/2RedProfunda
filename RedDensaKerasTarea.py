@@ -122,22 +122,31 @@ def build_model_with_regularization(reg=None, dropout=None):
     return model
 
 # 1. L1
+
 model_c1 = build_model_with_regularization(regularizers.l1(0.001))
 history_c1 = model_c1.fit(x_train, y_train, epochs=20, batch_size=32, validation_data=(x_test, y_test), verbose=2)
 
 # 2. L2
+
+
 model_c2 = build_model_with_regularization(regularizers.l2(0.001))
 history_c2 = model_c2.fit(x_train, y_train, epochs=20, batch_size=32, validation_data=(x_test, y_test), verbose=2)
 
 # 3. L1-L2
+
+
 model_c3 = build_model_with_regularization(regularizers.l1_l2(l1=0.001, l2=0.001))
 history_c3 = model_c3.fit(x_train, y_train, epochs=20, batch_size=32, validation_data=(x_test, y_test), verbose=2)
 
 # 4. Dropout
+
+
 model_c4 = build_model_with_regularization(None, dropout=0.5)
 history_c4 = model_c4.fit(x_train, y_train, epochs=20, batch_size=32, validation_data=(x_test, y_test), verbose=2)
 
 # 5. Dropout + L1-L2
+
+
 model_c5 = build_model_with_regularization(regularizers.l1_l2(l1=0.001, l2=0.001), dropout=0.5)
 history_c5 = model_c5.fit(x_train, y_train, epochs=20, batch_size=32, validation_data=(x_test, y_test), verbose=2)
 
